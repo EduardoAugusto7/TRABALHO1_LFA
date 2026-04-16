@@ -37,7 +37,10 @@ public class Automato {
     // Processa a sentença e retorna o resultado detalhado
     public ResultadoProcessamento verificarSentenca(String sentenca) {
         if (sentenca == null) {
-            return new ResultadoProcessamento(false, "Sentenca nula"); // Verifica se a sentença é nula
+            return new ResultadoProcessamento(true, "Sentenca nula: aceita por definicao"); // Aceita sentença nula
+        }
+        if (sentenca.isEmpty()) {
+            return new ResultadoProcessamento(true, "Sentenca vazia: aceita por definicao"); // Aceita sentença vazia
         }
 
         validarDeterminismo(); // Garante que o autômato é determinístico
